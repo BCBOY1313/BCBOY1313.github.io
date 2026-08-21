@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장희원 — 게임 시스템 기획자</title>
+<meta name="description" content="게임 시스템 기획자 장희원의 작업 아카이브.">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FCFBF8;
+    --ink:#161513;
+    --gray:#75736C;
+    --line:#E6E4DD;
+    --pink:#F0287A;         /* paint */
+    --pink-soft:#FDEDF4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  ::selection{background:var(--pink);color:#fff;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'Noto Sans KR',sans-serif;font-size:15.5px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .hl{background:linear-gradient(transparent 62%, rgba(240,40,122,.26) 62%);}
+  .disp{font-family:'Gothic A1',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 32px;}
+
+  /* ================= TOP BAR ================= */
+  header.top{
+    position:sticky;top:0;z-index:40;background:rgba(252,251,248,.94);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  }
+  header.top .wrap{
+    display:flex;justify-content:space-between;align-items:center;height:60px;
+  }
+  .brand{font-family:'Gothic A1';font-weight:900;font-size:15px;letter-spacing:.02em;}
+  .brand em{font-style:normal;color:var(--pink);}
+  header nav{display:flex;gap:26px;font-size:13.5px;font-weight:500;color:var(--gray);}
+  header nav a{transition:color .15s;}
+  header nav a:hover{color:var(--ink);}
+
+  /* ================= HERO ================= */
+  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line);}
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.22em;color:var(--gray);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:'Gothic A1';font-weight:900;letter-spacing:-.03em;line-height:1.16;
+    font-size:clamp(44px,7.4vw,86px);
+  }
+  .hero h1 .paint{
+    position:relative;white-space:nowrap;
+  }
+  .hero h1 .paint::after{
+    content:'';position:absolute;left:-1%;right:-1%;bottom:.06em;height:.3em;
+    background:var(--pink);opacity:.28;z-index:-1;
+  }
+  .hero .lede{
+    margin-top:30px;max-width:560px;font-size:17px;color:#3A3934;line-height:1.85;
+  }
+  .hero .facts{
+    margin-top:44px;display:flex;gap:0;flex-wrap:wrap;
+    border-top:1px solid var(--line);
+  }
+  .hero .fact{
+    padding:16px 36px 0 0;margin-right:36px;font-size:13.5px;color:var(--gray);
+  }
+  .hero .fact b{
+    display:block;color:var(--ink);font-weight:700;font-size:14.5px;margin-bottom:2px;
+  }
+
+  /* ================= INDEX ================= */
+  .index{padding:84px 0 60px;}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:34px;
+  }
+  .sec-head h2{
+    font-family:'Gothic A1';font-weight:900;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;
+  }
+  .sec-head .note{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--gray);letter-spacing:.06em;}
+
+  .entry{border-top:1px solid var(--line);}
+  .entry:last-child{border-bottom:1px solid var(--line);}
+  .row{
+    width:100%;display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:26px;
+    padding:26px 4px;background:none;border:none;cursor:pointer;text-align:left;
+    font-family:inherit;color:inherit;transition:background .2s;
+  }
+  .row:hover{background:#F7F5F0;}
+  .row:focus-visible{outline:2px solid var(--pink);outline-offset:-2px;}
+  .row .no{
+    font-family:'IBM Plex Mono';font-size:13px;color:var(--gray);
+    transition:color .2s;
+  }
+  .entry.open .row .no, .row:hover .no{color:var(--pink);}
+  .row .t h3{
+    font-family:'Gothic A1';font-weight:800;font-size:clamp(20px,2.8vw,28px);
+    letter-spacing:-.02em;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  }
+  .row .t h3 small{
+    font-family:'IBM Plex Mono';font-weight:400;font-size:11px;color:var(--gray);letter-spacing:.08em;
+  }
+  .row .t .sub{font-size:13.5px;color:var(--gray);margin-top:5px;}
+  .row .meta{
+    display:flex;gap:26px;align-items:center;font-size:13px;color:var(--gray);white-space:nowrap;
+  }
+  .row .meta .cell b{display:block;color:var(--ink);font-weight:700;font-size:13.5px;}
+  .row .toggle{
+    width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gray);
+    transition:transform .3s ease, background .2s, color .2s, border-color .2s;
+  }
+  .entry.open .toggle{
+    transform:rotate(45deg);background:var(--pink);border-color:var(--pink);color:#fff;
+  }
+
+  /* panel */
+  .panel{
+    display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease;
+  }
+  .entry.open .panel{grid-template-rows:1fr;}
+  .panel > div{overflow:hidden;}
+  .panel-in{
+    padding:6px 4px 52px;border-left:3px solid var(--pink);
+    padding-left:34px;margin-left:20px;margin-bottom:8px;
+  }
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .45s ease;}
+  .entry.open .rv{opacity:1;transform:none;}
+  .entry.open .rv:nth-child(1){transition-delay:.12s;}
+  .entry.open .rv:nth-child(2){transition-delay:.22s;}
+  .entry.open .rv:nth-child(3){transition-delay:.32s;}
+  .entry.open .rv:nth-child(4){transition-delay:.42s;}
+  .entry.open .rv:nth-child(5){transition-delay:.52s;}
+
+  .panel .video{
+    aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#EDEBE4;
+    border:1px solid var(--line);margin-bottom:34px;max-width:760px;
+  }
+  .panel .video iframe{width:100%;height:100%;border:none;display:block;}
+  .panel .img-slot{
+    aspect-ratio:16/9;max-width:560px;border-radius:6px;border:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;margin-bottom:30px;
+    font-family:'IBM Plex Mono';font-size:11.5px;color:var(--gray);background:#F7F5F0;
+  }
+  .panel h4{
+    font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.2em;color:var(--pink);
+    margin-bottom:14px;font-weight:500;
+  }
+  .panel .block{margin-bottom:34px;max-width:640px;}
+  .panel p.desc{color:#3A3934;}
+  .role-list{list-style:none;}
+  .role-list li{
+    padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#3A3934;
+    display:flex;gap:14px;
+  }
+  .role-list li::before{content:'—';color:var(--pink);flex-shrink:0;}
+  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);max-width:720px;}
+  .sys{background:var(--paper);padding:20px 22px;}
+  .sys h5{font-weight:700;font-size:14.5px;margin-bottom:6px;}
+  .sys p{font-size:13.5px;color:var(--gray);line-height:1.7;}
+  .panel .links{display:flex;gap:24px;font-family:'IBM Plex Mono';font-size:12.5px;}
+  .panel .links a{
+    color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  .panel .links a:hover{color:var(--pink);border-color:var(--pink);}
+
+  /* ================= ABOUT ================= */
+  .about{padding:90px 0;border-top:1px solid var(--line);}
+  .about .cols{display:grid;grid-template-columns:240px 1fr;gap:40px;}
+  .about h2{font-family:'Gothic A1';font-weight:900;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;}
+  .about p{max-width:620px;color:#3A3934;margin-bottom:16px;}
+  .about b{font-weight:700;}
+  .about .hl{
+    background:linear-gradient(transparent 62%, rgba(240,40,122,.22) 62%);
+  }
+
+  /* ================= DOCUMENTS ================= */
+  .docs{padding:0 0 90px;}
+  .docs .cols{display:grid;grid-template-columns:240px 1fr;gap:40px;}
+  .docs h2{font-family:'Gothic A1';font-weight:900;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;}
+  .doc-row{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:16px 2px;border-bottom:1px solid var(--line);transition:background .15s;
+  }
+  .doc-row:first-child{border-top:1px solid var(--line);}
+  .doc-row:hover{background:#F7F5F0;}
+  .doc-row h5{font-size:14.5px;font-weight:700;}
+  .doc-row small{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--gray);letter-spacing:.06em;}
+  .doc-row .dl{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--gray);white-space:nowrap;transition:color .15s;}
+  .doc-row:hover .dl{color:var(--pink);}
+
+  /* ================= CONTACT ================= */
+  .contact{border-top:1px solid var(--line);padding:100px 0 110px;text-align:left;}
+  .contact h2{
+    font-family:'Gothic A1';font-weight:900;letter-spacing:-.03em;line-height:1.3;
+    font-size:clamp(30px,5vw,52px);margin-bottom:22px;
+  }
+  .contact h2 .paint{position:relative;}
+  .contact h2 .paint::after{
+    content:'';position:absolute;left:-1%;right:-1%;bottom:.06em;height:.3em;
+    background:var(--pink);opacity:.28;z-index:-1;
+  }
+  .contact p{color:var(--gray);max-width:480px;margin-bottom:36px;}
+  .contact .cta{
+    display:inline-block;font-family:'Gothic A1';font-weight:800;font-size:15px;
+    background:var(--ink);color:var(--paper);padding:16px 34px;border-radius:999px;
+    transition:background .2s, transform .2s;
+  }
+  .contact .cta:hover{background:var(--pink);transform:translateY(-2px);}
+
+  footer{
+    border-top:1px solid var(--line);padding:24px 0 44px;
+    font-family:'IBM Plex Mono';font-size:11px;color:var(--gray);
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+
+  /* ---- load-in ---- */
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .fade.on{opacity:1;transform:none;}
+
+  @media (max-width:820px){
+    .row{grid-template-columns:52px 1fr auto;gap:16px;}
+    .row .meta .cell:nth-child(2){display:none;}
+    .about .cols,.docs .cols{grid-template-columns:1fr;gap:20px;}
+    .sys-grid{grid-template-columns:1fr;}
+    .panel-in{margin-left:6px;padding-left:22px;}
+    .hero{padding:80px 0 60px;}
+    header nav{gap:18px;font-size:12.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;}
+    .fade,.rv{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">JANG HEEWON<em>.</em></div>
+    <nav>
+      <a href="#index">Index</a>
+      <a href="#about">About</a>
+      <a href="#docs">Documents</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade">GAME SYSTEM DESIGNER — WORK ARCHIVE</div>
+    <h1 class="fade">
+      게임의 <span class="paint">규칙을 설계</span>하고,<br>
+      문서로 팀을 움직입니다
+    </h1>
+    <p class="lede fade">
+      게임 시스템 기획자 <span class="hl">장희원</span>입니다.
+      영상을 기획하고, 찍고, 편집하며 이야기를 전달하던 경험을 지나 —
+      지금은 플레이어가 직접 움직이는 이야기, 게임의 규칙을 설계합니다.
+      1인 개발부터 7인 팀의 팀장까지, 설계하고 문서화하고 검증해왔습니다.
+    </p>
+    <div class="facts fade">
+      <div class="fact"><b>배경</b>영상 기획 · 촬영 · 편집 → 게임 기획</div>
+      <div class="fact"><b>역할</b>시스템 기획 · 디렉팅 · 팀장</div>
+      <div class="fact"><b>도구</b>Unity · Visual Studio · Notion · GitHub</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDEX ================= -->
+<section class="index" id="index">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <h2>Index</h2>
+      <span class="note">3 PROJECTS — AND COUNTING</span>
+    </div>
+
+    <!-- 003 SPLATTERS -->
+    <div class="entry" id="splatters">
+      <button class="row" aria-expanded="false" aria-controls="panel-splatters">
+        <span class="no">003</span>
+        <span class="t">
+          <h3>Splatters <small>2026.06 – 08</small></h3>
+          <span class="sub">4인 협동 서바이벌 액션 · Unity 6 + Photon</span>
+        </span>
+        <span class="meta">
+          <span class="cell"><b>7인 팀</b>팀장 · 메인 기획</span>
+          <span class="toggle">+</span>
+        </span>
+      </button>
+      <div class="panel" id="panel-splatters">
+        <div>
+          <div class="panel-in">
+            <div class="rv video">
+              <iframe src="https://www.youtube.com/embed/5RfEgNTKMa8" title="Splatters Trailer" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="rv block">
+              <h4>OVERVIEW</h4>
+              <p class="desc">
+                4명의 플레이어가 협동으로 스테이지를 칠하고 몬스터를 상대하며 탈출하는 서바이벌 액션.
+                7인 팀의 팀장이자 메인 기획자로 게임의 전체 설계를 담당했습니다.
+              </p>
+            </div>
+            <div class="rv block">
+              <h4>MY ROLE</h4>
+              <ul class="role-list">
+                <li>전체 게임 플로우 설계 및 게임 디렉팅</li>
+                <li>컨셉 기획 · 기술 기획 문서 작성 (메인 기획자)</li>
+                <li>Notion · Discord 기반 팀 커뮤니케이션과 일정 관리 (팀장)</li>
+                <li>다수의 플레이테스트 설계 · 운영 및 결과 반영</li>
+              </ul>
+            </div>
+            <div class="rv block">
+              <h4>SYSTEMS DESIGNED</h4>
+              <div class="sys-grid">
+                <div class="sys">
+                  <h5>대기장소 &amp; 상점</h5>
+                  <p>라운드 사이에 돌아와 정비하는 거점 공간, 대기장소와 공유 재화 기반 상점. 협동 의사결정을 유도하는 경제 구조.</p>
+                </div>
+                <div class="sys">
+                  <h5>부활 &amp; 리스크 설계</h5>
+                  <p>사망 페널티와 재도전 사이의 밸런스를 잡은 부활 규칙 설계.</p>
+                </div>
+                <div class="sys">
+                  <h5>몬스터 컨셉 · 기술 기획</h5>
+                  <p>몬스터의 컨셉 설계부터 작동 규칙까지 — 컨셉 기획과 기술 기획을 오가며 명세.</p>
+                </div>
+                <div class="sys">
+                  <h5>미션 구조</h5>
+                  <p>협동 플레이를 이끄는 미션의 구조와 진행 조건 설계.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rv links">
+              <a href="#docs">기획 문서</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 002 KIN -->
+    <div class="entry" id="kin">
+      <button class="row" aria-expanded="false" aria-controls="panel-kin">
+        <span class="no">002</span>
+        <span class="t">
+          <h3>KIN <small>2026.04 – 05</small></h3>
+          <span class="sub">King of Illegal Night · 스텔스 잠입 게임 · 라운드별 스테이지</span>
+        </span>
+        <span class="meta">
+          <span class="cell"><b>5인 팀</b>팀장 · 메인 기획</span>
+          <span class="toggle">+</span>
+        </span>
+      </button>
+      <div class="panel" id="panel-kin">
+        <div>
+          <div class="panel-in">
+            <div class="rv video">
+              <iframe src="https://www.youtube.com/embed/Zdtk8PKi1mc" title="KIN Trailer" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="rv block">
+              <h4>OVERVIEW</h4>
+              <p class="desc">
+                밤, 도둑이 되어 부잣집에 잠입해 집주인과 CCTV를 피해 물건을 훔치고
+                날이 밝기 전에 탈출하는 스텔스 게임. 라운드마다 스테이지를 올라가며,
+                훔친 물건을 판매하고 능력치를 업그레이드해 다음 잠입에 도전합니다.
+              </p>
+            </div>
+            <div class="rv block">
+              <h4>MY ROLE</h4>
+              <ul class="role-list">
+                <li>팀장으로서 게임 전체 기획과 디렉팅 담당</li>
+                <li>초기 액션·서바이벌 기획을 스텔스 장르로 전환하는 방향 결정 주도</li>
+                <li>"긴장감(#tension)"이라는 핵심 경험을 기준으로 시스템 설계</li>
+              </ul>
+            </div>
+            <div class="rv block">
+              <h4>SYSTEMS DESIGNED</h4>
+              <div class="sys-grid">
+                <div class="sys">
+                  <h5>소음 시스템 — 게임의 정체성</h5>
+                  <p>플레이어의 모든 행동에 소음 수치를 부여. 소음 게이지가 행동을 제약하고, 심장 박동 연출로 긴장감을 고조.</p>
+                </div>
+                <div class="sys">
+                  <h5>CCTV — 두 번째 리스크 축</h5>
+                  <p>소음과 별개의 발각 리스크. CCTV에 포착되면 즉시 실패 — 플레이어의 동선 선택에 전략성을 부여.</p>
+                </div>
+                <div class="sys">
+                  <h5>훔치기 → 판매 → 업그레이드</h5>
+                  <p>훔친 물건을 경매장에 판매하고, 이동 속도·발소리 감소 등 능력치를 구매하는 성장 루프.</p>
+                </div>
+                <div class="sys">
+                  <h5>금고 퍼즐 랜덤화 — 리플레이성</h5>
+                  <p>라운드마다 다른 퍼즐 구조, 매 판 바뀌는 보물 위치로 반복 플레이의 단조로움을 제거.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rv links">
+              <a href="#docs">기획 문서</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 001 오락왕 -->
+    <div class="entry" id="orak">
+      <button class="row" aria-expanded="false" aria-controls="panel-orak">
+        <span class="no">001</span>
+        <span class="t">
+          <h3>오락왕 <small>2026.03</small></h3>
+          <span class="sub">6가지 미니게임 · 아케이드 기록 도전</span>
+        </span>
+        <span class="meta">
+          <span class="cell"><b>1인</b>기획 · 개발 단독</span>
+          <span class="toggle">+</span>
+        </span>
+      </button>
+      <div class="panel" id="panel-orak">
+        <div>
+          <div class="panel-in">
+            <div class="rv img-slot">SCREENSHOT — 이미지 교체 예정</div>
+            <div class="rv block">
+              <h4>OVERVIEW</h4>
+              <p class="desc">
+                오락실을 돌아다니며 6가지 미니게임으로 NPC들의 최고 기록에 도전하는
+                아케이드 게임. 연타, 타이밍, 확률 강화, 사칙연산 퍼즐까지 —
+                기계마다 다른 조작과 재미를 담았습니다. 기획부터 개발까지 혼자 완성한 첫 프로젝트입니다.
+              </p>
+            </div>
+            <div class="rv block">
+              <h4>DESIGN POINTS</h4>
+              <ul class="role-list">
+                <li>"한 판만 더"를 목표로 — 짧은 플레이, 쉬운 조작, 명확한 목표 기록으로 반복 도전을 유도</li>
+                <li>NPC가 자신의 최고 기록을 걸고 도발하는 구조로 도전 동기를 설계</li>
+                <li>기능 구현보다 밸런스 설계가 재미를 좌우한다는 것을 목표 기록 조정 과정에서 체감</li>
+                <li>개발 중 더 나은 아이디어로 기획을 수정하고, 시간 한계를 고려해 일부 요소를 과감히 제외</li>
+              </ul>
+            </div>
+            <div class="rv links">
+              <a href="#docs">발표 자료</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap cols">
+    <h2>About</h2>
+    <div>
+      <p>
+        기획서는 팀의 <span class="hl">공용 언어</span>라고 생각합니다. 조건과 흐름 중심의 명세로
+        컨셉 기획과 기술 기획을 오가며 문서를 작성하고, 문서 간 정합성을 관리해
+        팀의 커뮤니케이션 비용을 줄여왔습니다.
+      </p>
+      <p>
+        그리고 설계는 검증으로 완성된다고 믿습니다. 다수의 플레이테스트를 직접 설계·운영하고,
+        그 결과를 근거로 시스템을 다듬거나 <b>덜어내는 결정</b>까지 기획의 일부로 다뤄왔습니다.
+      </p>
+      <p>
+        1인 개발에서 시작해 5인, 7인 팀의 팀장으로 — 프로젝트가 커질수록
+        "만들 수 있는 기획"과 "전달되는 문서"의 가치를 더 깊게 배우고 있습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOCUMENTS ================= -->
+<section class="docs" id="docs">
+  <div class="wrap cols">
+    <h2>Documents</h2>
+    <div>
+      <a class="doc-row" href="docs/splatters-concept.pdf">
+        <div><h5>Splatters — 컨셉 기획서</h5><small>CONCEPT DESIGN</small></div>
+        <span class="dl">PDF ↓</span>
+      </a>
+      <a class="doc-row" href="docs/splatters-tech-spec.pdf">
+        <div><h5>Splatters — 시스템 기술 기획서</h5><small>TECHNICAL DESIGN</small></div>
+        <span class="dl">PDF ↓</span>
+      </a>
+      <a class="doc-row" href="docs/splatters-playtest.pdf">
+        <div><h5>Splatters — 플레이테스트 설계 · 결과 분석</h5><small>PLAYTEST REPORT</small></div>
+        <span class="dl">PDF ↓</span>
+      </a>
+      <a class="doc-row" href="#">
+        <div><h5>KIN — 소음 시스템 설계서</h5><small>SYSTEM SPEC</small></div>
+        <span class="dl">PDF ↓</span>
+      </a>
+      <a class="doc-row" href="#">
+        <div><h5>오락왕 — 프로젝트 발표 자료</h5><small>PRESENTATION</small></div>
+        <span class="dl">PDF ↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>다음 프로젝트는<br><span class="paint">함께</span> 만들고 싶습니다</h2>
+    <p>시스템 기획 포지션으로 합류할 팀을 찾고 있습니다. 문서와 검증으로 일하는 기획자가 필요하다면 연락 주세요.</p>
+    <a class="cta" href="mailto:your@email.com">이메일 보내기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JANG HEEWON</span>
+    <span>INDEX 004 — COMING SOON</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* accordion */
+  document.querySelectorAll('.entry .row').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = btn.closest('.entry');
+      const open = entry.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+
+  /* page load fade */
+  const fades = document.querySelectorAll('.fade');
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('on');
+    });
+  }, {threshold:.15});
+  fades.forEach((el,i) => {
+    if(reduced){ el.classList.add('on'); return; }
+    el.style.transitionDelay = (i % 5) * 90 + 'ms';
+    io.observe(el);
+  });
+
+  /* deep link: #splatters 등으로 접근 시 자동 펼침 */
+  const hash = location.hash.replace('#','');
+  if(hash){
+    const target = document.getElementById(hash);
+    if(target && target.classList.contains('entry')){
+      target.classList.add('open');
+      target.querySelector('.row').setAttribute('aria-expanded','true');
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
