@@ -148,6 +148,16 @@
     display:flex;align-items:center;justify-content:center;margin-bottom:30px;
     font-family:'IBM Plex Mono';font-size:11.5px;color:var(--gray);background:#F7F5F0;
   }
+  .panel .shots{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px;max-width:760px;
+  }
+  .panel .shots img{
+    width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line);
+    display:block;
+  }
+  @media (max-width:640px){
+    .panel .shots{grid-template-columns:1fr;}
+  }
   .panel h4{
     font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.2em;color:var(--pink);
     margin-bottom:14px;font-weight:500;
@@ -428,7 +438,11 @@
       <div class="panel" id="panel-orak">
         <div>
           <div class="panel-in">
-            <div class="rv img-slot">SCREENSHOT — 이미지 교체 예정</div>
+            <div class="rv shots">
+              <img src="orak-shot-lobby.png" alt="오락왕 오락실 로비 화면">
+              <img src="orak-shot-upgrade.png" alt="오락왕 강화 미니게임 화면">
+              <img src="orak-shot-roulette.png" alt="오락왕 사칙연산 룰렛 미니게임 화면">
+            </div>
             <div class="rv block">
               <h4>OVERVIEW</h4>
               <p class="desc">
