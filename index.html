@@ -107,6 +107,11 @@
     font-family:'IBM Plex Mono';font-weight:400;font-size:11px;color:var(--gray);letter-spacing:.08em;
   }
   .row .t .sub{font-size:13.5px;color:var(--gray);margin-top:5px;}
+  .row .t .status-live{
+    font-family:'IBM Plex Mono';font-size:10.5px;font-weight:600;letter-spacing:.04em;
+    color:var(--pink);border:1px solid var(--pink);border-radius:999px;
+    padding:2px 9px;white-space:nowrap;
+  }
   .row .meta{
     display:flex;gap:26px;align-items:center;font-size:13px;color:var(--gray);white-space:nowrap;
   }
@@ -299,7 +304,7 @@
       <button class="row" aria-expanded="false" aria-controls="panel-splatters">
         <span class="no">003</span>
         <span class="t">
-          <h3>Splatters <small>2026.06 – 08</small></h3>
+          <h3>Splatters <small>2026.06 – 08</small> <span class="status-live">2026.08.25~ 출시 준비 중</span></h3>
           <span class="sub">4인 협동 서바이벌 액션 · Unity 6 + Photon</span>
         </span>
         <span class="meta">
@@ -318,6 +323,10 @@
               <p class="desc">
                 4명의 플레이어가 협동으로 스테이지를 칠하고 몬스터를 상대하며 탈출하는 서바이벌 액션.
                 7인 팀의 팀장이자 메인 기획자로 게임의 전체 설계를 담당했습니다.
+              </p>
+              <p class="desc">
+                교육 과정은 2026년 8월에 마무리되었지만, 플레이테스트에서 얻은 긍정적인 반응을 바탕으로
+                가능성이 있다고 판단해 소수의 팀원들과 함께 정식 출시를 목표로 개발을 계속하고 있습니다.
               </p>
             </div>
             <div class="rv block">
@@ -534,7 +543,6 @@
 <footer>
   <div class="wrap">
     <span>© 2026 JANG HEEWON</span>
-    <span>INDEX 004 — COMING SOON</span>
   </div>
 </footer>
 
